@@ -1,0 +1,1071 @@
+local KEYSYSTEM_KEY = "aurirot"  -- Official key
+local DISCORD_LINK = "https://discord.gg/TM4J8SGPz"  -- Official Discord
+
+local function showKeyPrompt()
+    local player = game.Players.LocalPlayer
+    local gui = Instance.new("ScreenGui")
+    gui.Name = "auri hub KEYSYSTEM"
+    gui.ResetOnSpawn = false
+    gui.Parent = player.PlayerGui
+
+    -- Main Frame (Larger, Clean)
+    local frame = Instance.new("Frame")
+    frame.Size = UDim2.new(0, 380, 0, 220)
+    frame.Position = UDim2.new(0.5, -190, 0.5, -110)
+    frame.BackgroundColor3 = Color3.fromRGB(10, 10, 25)
+    frame.BorderSizePixel = 0
+    frame.Active = true
+    frame.Draggable = true
+    frame.Parent = gui
+
+    -- Aurora Gradient
+    local gradient = Instance.new("UIGradient")
+    gradient.Color = ColorSequence.new{
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(15, 5, 40)),
+        ColorSequenceKeypoint.new(0.5, Color3.fromRGB(10, 20, 60)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(5, 35, 50))
+    }
+    gradient.Rotation = 135
+    gradient.Parent = frame
+
+    -- Neon Glow Border
+    local glowStroke = Instance.new("UIStroke")
+    glowStroke.Color = Color3.fromRGB(100, 200, 255)
+    glowStroke.Thickness = 4
+    glowStroke.Transparency = 0.4
+    glowStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    glowStroke.Parent = frame
+
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 18)
+    corner.Parent = frame
+
+    -- Title
+    local title = Instance.new("TextLabel")
+    title.Size = UDim2.new(1, 0, 0, 50)
+    title.BackgroundTransparency = 1
+    title.Text = "auri hub KEYSYSTEM"
+    title.TextColor3 = Color3.fromRGB(180, 240, 255)
+    title.Font = Enum.Font.GothamBold
+    title.TextSize = 24
+    title.TextStrokeTransparency = 0.6
+    title.TextStrokeColor3 = Color3.fromRGB(0, 150, 255)
+    title.Parent = frame
+
+    -- Input Box
+    local input = Instance.new("TextBox")
+    input.Size = UDim2.new(0.88, 0, 0, 45)
+    input.Position = UDim2.new(0.06, 0, 0.3, 0)
+    input.BackgroundColor3 = Color3.fromRGB(15, 25, 45)
+    input.TextColor3 = Color3.fromRGB(200, 240, 255)
+    input.PlaceholderText = "Enter key to unlock..."
+    input.PlaceholderColor3 = Color3.fromRGB(120, 180, 220)
+    input.Font = Enum.Font.Gotham
+    input.TextSize = 17
+    input.ClearTextOnFocus = true
+    input.Parent = frame
+
+    local inputCorner = Instance.new("UICorner")
+    inputCorner.CornerRadius = UDim.new(0, 12)
+    inputCorner.Parent = input
+
+    local inputStroke = Instance.new("UIStroke")
+    inputStroke.Color = Color3.fromRGB(80, 180, 255)
+    inputStroke.Thickness = 2.5
+    inputStroke.Parent = input
+
+    -- Get Key Button
+    local getKeyBtn = Instance.new("TextButton")
+    getKeyBtn.Size = UDim2.new(0.42, 0, 0, 45)
+    getKeyBtn.Position = UDim2.new(0.06, 0, 0.65, 0)
+    getKeyBtn.BackgroundColor3 = Color3.fromRGB(100, 50, 200)
+    getKeyBtn.Text = "GET KEY"
+    getKeyBtn.TextColor3 = Color3.fromRGB(220, 255, 255)
+    getKeyBtn.Font = Enum.Font.GothamBold
+    getKeyBtn.TextSize = 16
+    getKeyBtn.Parent = frame
+
+    local getKeyCorner = Instance.new("UICorner")
+    getKeyCorner.CornerRadius = UDim.new(0, 12)
+    getKeyCorner.Parent = getKeyBtn
+
+    local getKeyStroke = Instance.new("UIStroke")
+    getKeyStroke.Color = Color3.fromRGB(150, 100, 255)
+    getKeyStroke.Thickness = 2
+    getKeyStroke.Parent = getKeyBtn
+
+    -- Submit Key Button
+    local submitBtn = Instance.new("TextButton")
+    submitBtn.Size = UDim2.new(0.42, 0, 0, 45)
+    submitBtn.Position = UDim2.new(0.52, 0, 0.65, 0)
+    submitBtn.BackgroundColor3 = Color3.fromRGB(0, 180, 140)
+    submitBtn.Text = "SUBMIT KEY"
+    submitBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    submitBtn.Font = Enum.Font.GothamBold
+    submitBtn.TextSize = 16
+    submitBtn.Parent = frame
+
+    local submitCorner = Instance.new("UICorner")
+    submitCorner.CornerRadius = UDim.new(0, 12)
+    submitCorner.Parent = submitBtn
+
+    local submitStroke = Instance.new("UIStroke")
+    submitStroke.Color = Color3.fromRGB(0, 255, 180)
+    submitStroke.Thickness = 2
+    submitStroke.Parent = submitBtn
+
+    -- Status Label
+    local status = Instance.new("TextLabel")
+    status.Size = UDim2.new(1, 0, 0, 30)
+    status.Position = UDim2.new(0, 0, 0.88, 0)
+    status.BackgroundTransparency = 1
+    status.Text = "Join Discord for key!"
+    status.TextColor3 = Color3.fromRGB(150, 200, 255)
+    status.Font = Enum.Font.Gotham
+    status.TextSize = 15
+    status.Parent = frame
+
+    -- Hover Effects
+    getKeyBtn.MouseEnter:Connect(function()
+        getKeyBtn.BackgroundColor3 = Color3.fromRGB(130, 70, 230)
+    end)
+    getKeyBtn.MouseLeave:Connect(function()
+        getKeyBtn.BackgroundColor3 = Color3.fromRGB(100, 50, 200)
+    end)
+
+    submitBtn.MouseEnter:Connect(function()
+        submitBtn.BackgroundColor3 = Color3.fromRGB(0, 200, 160)
+    end)
+    submitBtn.MouseLeave:Connect(function()
+        submitBtn.BackgroundColor3 = Color3.fromRGB(0, 180, 140)
+    end)
+
+    -- Get Key Action
+    getKeyBtn.MouseButton1Click:Connect(function()
+        setclipboard(DISCORD_LINK)
+        status.Text = "Discord link copied! Join for key."
+        status.TextColor3 = Color3.fromRGB(100, 255, 150)
+        task.wait(2)
+        status.Text = "Paste key & submit."
+        status.TextColor3 = Color3.fromRGB(150, 200, 255)
+    end)
+
+    -- Submit Key Action
+    local valid = false
+    submitBtn.MouseButton1Click:Connect(function()
+        if input.Text:lower() == KEYSYSTEM_KEY then
+            status.Text = "KEY ACCEPTED! Loading aurihub..."
+            status.TextColor3 = Color3.fromRGB(100, 255, 100)
+            task.wait(1.2)
+            gui:Destroy()
+            valid = true
+        else
+            status.Text = "INVALID KEY!"
+            status.TextColor3 = Color3.fromRGB(255, 100, 100)
+            input.Text = ""
+            task.wait(1.5)
+            status.Text = "Try again or get key from Discord."
+            status.TextColor3 = Color3.fromRGB(150, 200, 255)
+        end
+    end)
+
+    repeat task.wait() until valid
+end
+
+showKeyPrompt()
+-- =====================================================
+
+-- [MAIN SCRIPT - HOKALAZA AUTO-FARM]
+
+
+-- ====== ENHANCED GITANX GUI WITH PROFESSIONAL ANIMATIONS ======
+-- All original features preserved, only animations added
+-- Modifications: Added speed and jump modifiers, close button, enhanced neon outline
+
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local Players = game:GetService("Players")
+local Workspace = game:GetService("Workspace")
+local StarterGui = game:GetService("StarterGui")
+local RunService = game:GetService("RunService")
+
+local LocalPlayer = Players.LocalPlayer
+
+-- Create the main GUI
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "GitanXGUI"
+ScreenGui.Parent = game.CoreGui
+ScreenGui.ResetOnSpawn = false
+
+-- ====== PART 1: OPENING ANIMATION WITH AURORA EFFECT ======
+local openingFrame = Instance.new("Frame")
+openingFrame.Name = "OpeningFrame"
+openingFrame.Size = UDim2.new(1, 0, 1, 0)
+openingFrame.BackgroundColor3 = Color3.fromRGB(5, 5, 15)
+openingFrame.BackgroundTransparency = 0
+openingFrame.ZIndex = 9999
+openingFrame.Parent = ScreenGui
+
+-- Aurora effect 1
+local aurora1 = Instance.new("Frame")
+aurora1.Size = UDim2.new(2, 0, 2, 0)
+aurora1.Position = UDim2.new(-0.5, 0, -0.5, 0)
+aurora1.BackgroundColor3 = Color3.fromRGB(138, 43, 226)
+aurora1.BackgroundTransparency = 0.8
+aurora1.BorderSizePixel = 0
+aurora1.ZIndex = 10000
+
+local gradient1 = Instance.new("UIGradient")
+gradient1.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(138, 43, 226)),
+    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(75, 0, 130)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(138, 43, 226))
+})
+gradient1.Parent = aurora1
+
+local corner1 = Instance.new("UICorner")
+corner1.CornerRadius = UDim.new(1, 0)
+corner1.Parent = aurora1
+aurora1.Parent = openingFrame
+
+-- Aurora effect 2
+local aurora2 = Instance.new("Frame")
+aurora2.Size = UDim2.new(1.5, 0, 1.5, 0)
+aurora2.Position = UDim2.new(0.25, 0, 0.25, 0)
+aurora2.BackgroundColor3 = Color3.fromRGB(0, 191, 255)
+aurora2.BackgroundTransparency = 0.85
+aurora2.BorderSizePixel = 0
+aurora2.ZIndex = 10000
+
+local gradient2 = Instance.new("UIGradient")
+gradient2.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(0, 191, 255)),
+    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 105, 180)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(0, 191, 255))
+})
+gradient2.Parent = aurora2
+
+local corner2 = Instance.new("UICorner")
+corner2.CornerRadius = UDim.new(1, 0)
+corner2.Parent = aurora2
+aurora2.Parent = openingFrame
+
+-- "KIN HUB" opening title
+local openingTitle = Instance.new("TextLabel")
+openingTitle.Size = UDim2.new(0, 400, 0, 120)
+openingTitle.Position = UDim2.new(0.5, -200, 0.4, -60)
+openingTitle.BackgroundTransparency = 1
+openingTitle.Text = "aurihub"
+openingTitle.Font = Enum.Font.GothamBlack
+openingTitle.TextSize = 72
+openingTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+openingTitle.TextTransparency = 1
+openingTitle.TextStrokeTransparency = 0.5
+openingTitle.TextStrokeColor3 = Color3.fromRGB(138, 43, 226)
+openingTitle.ZIndex = 10001
+openingTitle.Parent = openingFrame
+
+local titleGradient = Instance.new("UIGradient")
+titleGradient.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 105, 180)),
+    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(138, 43, 226)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(0, 191, 255))
+})
+titleGradient.Parent = openingTitle
+
+-- Opening subtitle
+local openingSubtitle = Instance.new("TextLabel")
+openingSubtitle.Size = UDim2.new(0, 300, 0, 40)
+openingSubtitle.Position = UDim2.new(0.5, -150, 0.55, 0)
+openingSubtitle.BackgroundTransparency = 1
+openingSubtitle.Text = "made by izana"
+openingSubtitle.Font = Enum.Font.GothamSemibold
+openingSubtitle.TextSize = 20
+openingSubtitle.TextColor3 = Color3.fromRGB(200, 200, 255)
+openingSubtitle.TextTransparency = 1
+openingSubtitle.ZIndex = 10001
+openingSubtitle.Parent = openingFrame
+
+-- Loading animation
+local loadingContainer = Instance.new("Frame")
+loadingContainer.Size = UDim2.new(0, 200, 0, 4)
+loadingContainer.Position = UDim2.new(0.5, -100, 0.65, 0)
+loadingContainer.BackgroundColor3 = Color3.fromRGB(40, 40, 60)
+loadingContainer.BorderSizePixel = 0
+loadingContainer.ZIndex = 10001
+loadingContainer.Parent = openingFrame
+
+local loadingCorner = Instance.new("UICorner")
+loadingCorner.CornerRadius = UDim.new(1, 0)
+loadingCorner.Parent = loadingContainer
+
+local loadingBar = Instance.new("Frame")
+loadingBar.Size = UDim2.new(0, 0, 1, 0)
+loadingBar.BackgroundColor3 = Color3.fromRGB(138, 43, 226)
+loadingBar.BorderSizePixel = 0
+loadingBar.ZIndex = 10002
+loadingBar.Parent = loadingContainer
+
+local loadingCorner2 = Instance.new("UICorner")
+loadingCorner2.CornerRadius = UDim.new(1, 0)
+loadingCorner2.Parent = loadingBar
+
+-- Floating particles
+local particles = {}
+for i = 1, 15 do
+    local particle = Instance.new("Frame")
+    particle.Size = UDim2.new(0, math.random(4, 10), 0, math.random(4, 10))
+    particle.Position = UDim2.new(math.random(), 0, math.random(), 0)
+    particle.BackgroundColor3 = Color3.fromRGB(
+        math.random(150, 255),
+        math.random(150, 255),
+        math.random(150, 255)
+    )
+    particle.BackgroundTransparency = math.random(5, 8) / 10
+    particle.BorderSizePixel = 0
+    particle.ZIndex = 9998
+    particle.Parent = openingFrame
+    
+    local pCorner = Instance.new("UICorner")
+    pCorner.CornerRadius = UDim.new(1, 0)
+    pCorner.Parent = particle
+    
+    table.insert(particles, particle)
+end
+
+-- ====== PART 2: MAIN GUI (ORIGINAL CODE WITH ENHANCED ANIMATIONS) ======
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(0, 350, 0, 250)
+MainFrame.Position = UDim2.new(0.5, -175, 0.5, -125)
+MainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+MainFrame.BorderSizePixel = 0
+MainFrame.Visible = false
+MainFrame.Parent = ScreenGui
+
+-- Add scale for entry animation
+local mainScale = Instance.new("UIScale")
+mainScale.Scale = 0
+mainScale.Parent = MainFrame
+
+local UICorner = Instance.new("UICorner")
+UICorner.CornerRadius = UDim.new(0, 8)
+UICorner.Parent = MainFrame
+
+local UIStroke = Instance.new("UIStroke")
+UIStroke.Color = Color3.fromRGB(138, 43, 226)
+UIStroke.Thickness = 2
+UIStroke.Transparency = 1
+UIStroke.Parent = MainFrame
+
+-- Enhanced neon glow effect with color cycling
+local glowStroke = Instance.new("UIStroke")
+glowStroke.Color = Color3.fromRGB(255, 105, 180)
+glowStroke.Thickness = 3
+glowStroke.Transparency = 0.8
+glowStroke.Enabled = false
+glowStroke.Parent = MainFrame
+
+-- Neon color cycling animation
+spawn(function()
+    local hue = 0
+    while MainFrame.Parent do
+        hue = (hue + 0.01) % 1
+        glowStroke.Color = Color3.fromHSV(hue, 1, 1)
+        RunService.RenderStepped:Wait()
+    end
+end)
+
+local TopBar = Instance.new("Frame")
+TopBar.Size = UDim2.new(1, 0, 0, 40)
+TopBar.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+TopBar.BorderSizePixel = 0
+TopBar.Parent = MainFrame
+
+-- TopBar gradient
+local topGradient = Instance.new("UIGradient")
+topGradient.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(30, 30, 30)),
+    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(20, 20, 20)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(30, 30, 30))
+})
+topGradient.Rotation = 90
+topGradient.Parent = TopBar
+
+local TopCorner = Instance.new("UICorner")
+TopCorner.CornerRadius = UDim.new(0, 8)
+TopCorner.Parent = TopBar
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, -40, 1, 0)
+Title.BackgroundTransparency = 1
+Title.Text = "aurihub"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextSize = 18
+Title.Font = Enum.Font.GothamBold
+Title.Parent = TopBar
+
+-- Title gradient animation
+local titleGradientEffect = Instance.new("UIGradient")
+titleGradientEffect.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 105, 180)),
+    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(138, 43, 226)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(0, 191, 255))
+})
+titleGradientEffect.Parent = Title
+
+-- Close button
+local CloseButton = Instance.new("TextButton")
+CloseButton.Size = UDim2.new(0, 40, 1, 0)
+CloseButton.Position = UDim2.new(1, -40, 0, 0)
+CloseButton.BackgroundTransparency = 1
+CloseButton.Text = "X"
+CloseButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseButton.TextSize = 18
+CloseButton.Font = Enum.Font.GothamBold
+CloseButton.Parent = TopBar
+
+CloseButton.MouseButton1Click:Connect(function()
+    -- Hide animation
+    TweenService:Create(MainFrame, TweenInfo.new(0.3, Enum.EasingStyle.Quint), {
+        BackgroundTransparency = 1
+    }):Play()
+    
+    TweenService:Create(mainScale, TweenInfo.new(0.3), {
+        Scale = 0
+    }):Play()
+    
+    TweenService:Create(UIStroke, TweenInfo.new(0.3), {
+        Transparency = 1
+    }):Play()
+    
+    wait(0.3)
+    MainFrame.Visible = false
+    MainFrame.BackgroundTransparency = 0
+    mainScale.Scale = 1
+end)
+
+-- Dragging with animation
+local dragging = false
+local dragInput
+local dragStart
+local startPos
+
+local function updateDrag(input)
+    local delta = input.Position - dragStart
+    local newPos = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+    TweenService:Create(MainFrame, TweenInfo.new(0.1, Enum.EasingStyle.Linear), {Position = newPos}):Play()
+end
+
+TopBar.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = true
+        dragStart = input.Position
+        startPos = MainFrame.Position
+        
+        -- Highlight when dragging
+        TweenService:Create(TopBar, TweenInfo.new(0.2), {
+            BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+        }):Play()
+        
+        input.Changed:Connect(function()
+            if input.UserInputState == Enum.UserInputState.End then
+                dragging = false
+                TweenService:Create(TopBar, TweenInfo.new(0.2), {
+                    BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+                }):Play()
+            end
+        end)
+    end
+end)
+
+TopBar.InputChanged:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseMovement then
+        dragInput = input
+    end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+    if dragging and input == dragInput then
+        updateDrag(input)
+    end
+end)
+
+-- Tabs with enhanced animations
+local TabContainer = Instance.new("Frame")
+TabContainer.Size = UDim2.new(1, 0, 0, 30)
+TabContainer.Position = UDim2.new(0, 0, 0, 40)
+TabContainer.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+TabContainer.BorderSizePixel = 0
+TabContainer.Parent = MainFrame
+
+local MainTabButton = Instance.new("TextButton")
+MainTabButton.Size = UDim2.new(0.5, 0, 1, 0)
+MainTabButton.BackgroundColor3 = Color3.fromRGB(60, 60, 80)
+MainTabButton.Text = "Main"
+MainTabButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+MainTabButton.TextSize = 14
+MainTabButton.Font = Enum.Font.Gotham
+MainTabButton.Parent = TabContainer
+
+local ScriptsTabButton = Instance.new("TextButton")
+ScriptsTabButton.Size = UDim2.new(0.5, 0, 1, 0)
+ScriptsTabButton.Position = UDim2.new(0.5, 0, 0, 0)
+ScriptsTabButton.BackgroundColor3 = Color3.fromRGB(40, 40, 60)
+ScriptsTabButton.Text = "credits"
+ScriptsTabButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+ScriptsTabButton.TextSize = 14
+ScriptsTabButton.Font = Enum.Font.Gotham
+ScriptsTabButton.Parent = TabContainer
+
+-- Content Frames with fade animations
+local ContentContainer = Instance.new("Frame")
+ContentContainer.Size = UDim2.new(1, 0, 1, -70)
+ContentContainer.Position = UDim2.new(0, 0, 0, 70)
+ContentContainer.BackgroundTransparency = 1
+ContentContainer.Parent = MainFrame
+
+local MainContent = Instance.new("ScrollingFrame")
+MainContent.Size = UDim2.new(1, 0, 1, 0)
+MainContent.BackgroundTransparency = 1
+MainContent.ScrollBarThickness = 4
+MainContent.ScrollBarImageColor3 = Color3.fromRGB(100, 100, 100)
+MainContent.Parent = ContentContainer
+
+local UIListLayoutMain = Instance.new("UIListLayout")
+UIListLayoutMain.Padding = UDim.new(0, 5)
+UIListLayoutMain.Parent = MainContent
+
+local ScriptsContent = Instance.new("ScrollingFrame")
+ScriptsContent.Size = UDim2.new(1, 0, 1, 0)
+ScriptsContent.BackgroundTransparency = 1
+ScriptsContent.ScrollBarThickness = 4
+ScriptsContent.ScrollBarImageColor3 = Color3.fromRGB(100, 100, 100)
+ScriptsContent.Visible = false
+ScriptsContent.Parent = ContentContainer
+
+local UIListLayoutScripts = Instance.new("UIListLayout")
+UIListLayoutScripts.Padding = UDim.new(0, 5)
+UIListLayoutScripts.Parent = ScriptsContent
+
+-- Enhanced tab switching with animation
+local function switchTab(tab)
+    -- Animate tab buttons
+    if tab == "Main" then
+        TweenService:Create(MainTabButton, TweenInfo.new(0.3), {
+            BackgroundColor3 = Color3.fromRGB(60, 60, 80)
+        }):Play()
+        TweenService:Create(ScriptsTabButton, TweenInfo.new(0.3), {
+            BackgroundColor3 = Color3.fromRGB(40, 40, 60)
+        }):Play()
+        
+        -- Fade animation
+        if ScriptsContent.Visible then
+            TweenService:Create(ScriptsContent, TweenInfo.new(0.2), {
+                BackgroundTransparency = 1
+            }):Play()
+            wait(0.1)
+            ScriptsContent.Visible = false
+        end
+        
+        MainContent.Visible = true
+        MainContent.BackgroundTransparency = 1
+        TweenService:Create(MainContent, TweenInfo.new(0.3), {
+            BackgroundTransparency = 0
+        }):Play()
+    else
+        TweenService:Create(MainTabButton, TweenInfo.new(0.3), {
+            BackgroundColor3 = Color3.fromRGB(40, 40, 60)
+        }):Play()
+        TweenService:Create(ScriptsTabButton, TweenInfo.new(0.3), {
+            BackgroundColor3 = Color3.fromRGB(60, 60, 80)
+        }):Play()
+        
+        -- Fade animation
+        if MainContent.Visible then
+            TweenService:Create(MainContent, TweenInfo.new(0.2), {
+                BackgroundTransparency = 1
+            }):Play()
+            wait(0.1)
+            MainContent.Visible = false
+        end
+        
+        ScriptsContent.Visible = true
+        ScriptsContent.BackgroundTransparency = 1
+        TweenService:Create(ScriptsContent, TweenInfo.new(0.3), {
+            BackgroundTransparency = 0
+        }):Play()
+    end
+end
+
+MainTabButton.MouseButton1Click:Connect(function()
+    switchTab("Main")
+end)
+
+ScriptsTabButton.MouseButton1Click:Connect(function()
+    switchTab("Scripts")
+end)
+
+-- Enhanced button creator with animations
+local function createButton(parent, name, callback)
+    local ButtonFrame = Instance.new("Frame")
+    ButtonFrame.Size = UDim2.new(1, -10, 0, 30)
+    ButtonFrame.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+    ButtonFrame.BorderSizePixel = 0
+    ButtonFrame.Parent = parent
+
+    local ButtonCorner = Instance.new("UICorner")
+    ButtonCorner.CornerRadius = UDim.new(0, 6)
+    ButtonCorner.Parent = ButtonFrame
+
+    -- Button gradient
+    local buttonGradient = Instance.new("UIGradient")
+    buttonGradient.Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(60, 60, 60)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(50, 50, 50))
+    })
+    buttonGradient.Rotation = 90
+    buttonGradient.Parent = ButtonFrame
+
+    -- Button stroke
+    local buttonStroke = Instance.new("UIStroke")
+    buttonStroke.Color = Color3.fromRGB(80, 80, 80)
+    buttonStroke.Thickness = 1
+    buttonStroke.Parent = ButtonFrame
+
+    local ButtonLabel = Instance.new("TextLabel")
+    ButtonLabel.Size = UDim2.new(1, 0, 1, 0)
+    ButtonLabel.BackgroundTransparency = 1
+    ButtonLabel.Text = name
+    ButtonLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    ButtonLabel.TextSize = 14
+    ButtonLabel.Font = Enum.Font.Gotham
+    ButtonLabel.Parent = ButtonFrame
+
+    local Button = Instance.new("TextButton")
+    Button.Size = UDim2.new(1, 0, 1, 0)
+    Button.BackgroundTransparency = 1
+    Button.Text = ""
+    Button.Parent = ButtonFrame
+
+    -- Enhanced hover animation
+    Button.MouseEnter:Connect(function()
+        TweenService:Create(ButtonFrame, TweenInfo.new(0.2), {
+            BackgroundColor3 = Color3.fromRGB(70, 70, 90),
+            Size = UDim2.new(1, 5, 0, 35)
+        }):Play()
+        TweenService:Create(buttonStroke, TweenInfo.new(0.2), {
+            Color = Color3.fromRGB(138, 43, 226)
+        }):Play()
+    end)
+
+    Button.MouseLeave:Connect(function()
+        TweenService:Create(ButtonFrame, TweenInfo.new(0.2), {
+            BackgroundColor3 = Color3.fromRGB(50, 50, 50),
+            Size = UDim2.new(1, -10, 0, 30)
+        }):Play()
+        TweenService:Create(buttonStroke, TweenInfo.new(0.2), {
+            Color = Color3.fromRGB(80, 80, 80)
+        }):Play()
+    end)
+
+    -- Enhanced click animation with ripple effect
+    Button.MouseButton1Click:Connect(function()
+        -- Click animation
+        TweenService:Create(ButtonFrame, TweenInfo.new(0.1), {
+            BackgroundColor3 = Color3.fromRGB(138, 43, 226),
+            Size = UDim2.new(0.95, -10, 0, 28)
+        }):Play()
+        
+        -- Callback
+        callback()
+        
+        -- Notification
+        StarterGui:SetCore("SendNotification", {
+            Title = "KINHUB",
+            Text = name .. " executed!",
+            Duration = 3
+        })
+        
+        -- Reset animation
+        wait(0.1)
+        TweenService:Create(ButtonFrame, TweenInfo.new(0.2), {
+            BackgroundColor3 = Color3.fromRGB(70, 70, 90),
+            Size = UDim2.new(1, -10, 0, 30)
+        }):Play()
+    end)
+    
+    return ButtonFrame
+end
+
+-- Function to create modifier section
+local function createModifier(parent, name, defaultValue, applyCallback)
+    local ModifierFrame = Instance.new("Frame")
+    ModifierFrame.Size = UDim2.new(1, -10, 0, 30)
+    ModifierFrame.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+    ModifierFrame.BorderSizePixel = 0
+    ModifierFrame.Parent = parent
+
+    local ModifierCorner = Instance.new("UICorner")
+    ModifierCorner.CornerRadius = UDim.new(0, 6)
+    ModifierCorner.Parent = ModifierFrame
+
+    local modifierGradient = Instance.new("UIGradient")
+    modifierGradient.Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(60, 60, 60)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(50, 50, 50))
+    })
+    modifierGradient.Rotation = 90
+    modifierGradient.Parent = ModifierFrame
+
+    local modifierStroke = Instance.new("UIStroke")
+    modifierStroke.Color = Color3.fromRGB(80, 80, 80)
+    modifierStroke.Thickness = 1
+    modifierStroke.Parent = ModifierFrame
+
+    local ModifierLabel = Instance.new("TextLabel")
+    ModifierLabel.Size = UDim2.new(0.4, 0, 1, 0)
+    ModifierLabel.BackgroundTransparency = 1
+    ModifierLabel.Text = name
+    ModifierLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    ModifierLabel.TextSize = 14
+    ModifierLabel.Font = Enum.Font.Gotham
+    ModifierLabel.TextXAlignment = Enum.TextXAlignment.Left
+    ModifierLabel.Parent = ModifierFrame
+
+    local ValueBox = Instance.new("TextBox")
+    ValueBox.Size = UDim2.new(0.3, 0, 1, 0)
+    ValueBox.Position = UDim2.new(0.4, 0, 0, 0)
+    ValueBox.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+    ValueBox.Text = tostring(defaultValue)
+    ValueBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+    ValueBox.TextSize = 14
+    ValueBox.Font = Enum.Font.Gotham
+    ValueBox.Parent = ModifierFrame
+
+    local ValueCorner = Instance.new("UICorner")
+    ValueCorner.CornerRadius = UDim.new(0, 4)
+    ValueCorner.Parent = ValueBox
+
+    local ApplyButton = Instance.new("TextButton")
+    ApplyButton.Size = UDim2.new(0.3, 0, 1, 0)
+    ApplyButton.Position = UDim2.new(0.7, 0, 0, 0)
+    ApplyButton.BackgroundColor3 = Color3.fromRGB(138, 43, 226)
+    ApplyButton.Text = "Apply"
+    ApplyButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    ApplyButton.TextSize = 14
+    ApplyButton.Font = Enum.Font.Gotham
+    ApplyButton.Parent = ModifierFrame
+
+    local ApplyCorner = Instance.new("UICorner")
+    ApplyCorner.CornerRadius = UDim.new(0, 4)
+    ApplyCorner.Parent = ApplyButton
+
+    ApplyButton.MouseButton1Click:Connect(function()
+        local value = tonumber(ValueBox.Text)
+        if value then
+            applyCallback(value)
+            StarterGui:SetCore("SendNotification", {
+                Title = "KINHUB",
+                Text = name .. " set to " .. value,
+                Duration = 3
+            })
+        else
+            StarterGui:SetCore("SendNotification", {
+                Title = "KINHUB",
+                Text = "Invalid value for " .. name,
+                Duration = 3
+            })
+        end
+    end)
+
+    -- Hover effects
+    ApplyButton.MouseEnter:Connect(function()
+        TweenService:Create(ApplyButton, TweenInfo.new(0.2), {
+            BackgroundColor3 = Color3.fromRGB(255, 105, 180)
+        }):Play()
+    end)
+
+    ApplyButton.MouseLeave:Connect(function()
+        TweenService:Create(ApplyButton, TweenInfo.new(0.2), {
+            BackgroundColor3 = Color3.fromRGB(138, 43, 226)
+        }):Play()
+    end)
+
+    return ModifierFrame
+end
+
+-- Main Features (ORIGINAL FUNCTIONS PRESERVED)
+createButton(MainContent, "Teleport to Spawn", function()
+    local Character = LocalPlayer.Character
+    if Character then
+        Character.HumanoidRootPart.CFrame = CFrame.new(124, 3.1, 1) * CFrame.Angles(0, -math.pi/2, 0)
+    end
+end)
+
+createButton(MainContent, "Go to End", function()
+    local Character = LocalPlayer.Character
+    if Character then
+        Character.HumanoidRootPart.CFrame = CFrame.new(2249, -2.84, 1) * CFrame.Angles(0, -math.pi/2, 0)
+    end
+end)
+
+createButton(MainContent, "Delete Tsunami", function()
+    local function destroyTsunami(part)
+        if part:IsA("BasePart") and (part.Name == "Hitbox" or part.Name == "TsunamiWave") then
+            part:Destroy()
+        end
+    end
+
+    for _, v in ipairs(Workspace:GetDescendants()) do
+        destroyTsunami(v)
+    end
+
+    Workspace.DescendantAdded:Connect(destroyTsunami)
+end)
+
+-- Add speed modifier
+createModifier(MainContent, "Walk Speed", 16, function(value)
+    local Character = LocalPlayer.Character
+    if Character and Character:FindFirstChild("Humanoid") then
+        Character.Humanoid.WalkSpeed = value
+    end
+end)
+
+-- Add jump modifier
+createModifier(MainContent, "Jump Power", 50, function(value)
+    local Character = LocalPlayer.Character
+    if Character and Character:FindFirstChild("Humanoid") then
+        Character.Humanoid.JumpPower = value
+    end
+end)
+
+-- Scripts Features
+createButton(ScriptsContent, "made by izana", function()
+    for _, v in ipairs(Workspace:GetDescendants()) do
+        if v:IsA("ProximityPrompt") then
+            v.HoldDuration = 0
+        end
+    end
+end)
+
+-- Update canvas size with animation
+spawn(function()
+    while true do
+        wait(0.1)
+        MainContent.CanvasSize = UDim2.new(0, 0, 0, UIListLayoutMain.AbsoluteContentSize.Y + 10)
+        ScriptsContent.CanvasSize = UDim2.new(0, 0, 0, UIListLayoutScripts.AbsoluteContentSize.Y + 10)
+    end
+end)
+
+-- ====== PART 3: ANIMATION FUNCTIONS ======
+
+-- Aurora animation
+spawn(function()
+    local angle = 0
+    while openingFrame.Parent do
+        angle = (angle + 0.5) % 360
+        gradient1.Rotation = angle
+        gradient2.Rotation = -angle * 1.5
+        
+        aurora1.Position = UDim2.new(
+            -0.5 + 0.1 * math.sin(math.rad(angle)),
+            0,
+            -0.5 + 0.1 * math.cos(math.rad(angle * 0.7)),
+            0
+        )
+        
+        aurora2.Position = UDim2.new(
+            0.25 + 0.05 * math.cos(math.rad(angle * 0.5)),
+            0,
+            0.25 + 0.05 * math.sin(math.rad(angle * 0.3)),
+            0
+        )
+        
+        RunService.RenderStepped:Wait()
+    end
+end)
+
+-- Particle animation
+spawn(function()
+    while openingFrame.Parent do
+        for _, particle in ipairs(particles) do
+            particle.Position = UDim2.new(
+                particle.Position.X.Scale + 0.001,
+                0,
+                particle.Position.Y.Scale + 0.0005,
+                0
+            )
+            
+            if particle.Position.X.Scale > 1.2 then
+                particle.Position = UDim2.new(-0.2, 0, particle.Position.Y.Scale, 0)
+            end
+        end
+        wait(0.03)
+    end
+end)
+
+-- Title gradient animation
+spawn(function()
+    local offset = 0
+    while Title.Parent do
+        offset = (offset + 0.01) % 1
+        titleGradientEffect.Offset = Vector2.new(offset, 0)
+        RunService.RenderStepped:Wait()
+    end
+end)
+
+-- Glow pulse animation
+spawn(function()
+    while MainFrame.Parent do
+        wait(1)
+        glowStroke.Enabled = true
+        TweenService:Create(glowStroke, TweenInfo.new(0.5), {
+            Transparency = 0.3
+        }):Play()
+        wait(0.5)
+        TweenService:Create(glowStroke, TweenInfo.new(0.5), {
+            Transparency = 0.8
+        }):Play()
+        wait(0.5)
+        glowStroke.Enabled = false
+    end
+end)
+
+-- ====== PART 4: OPENING SEQUENCE ======
+spawn(function()
+    -- Wait a bit
+    wait(0.5)
+    
+    -- Title fade in
+    TweenService:Create(openingTitle, TweenInfo.new(1.5), {
+        TextTransparency = 0
+    }):Play()
+    
+    -- Title scale animation
+    wait(0.5)
+    TweenService:Create(openingTitle, TweenInfo.new(0.8), {
+        TextSize = 80
+    }):Play()
+    wait(0.8)
+    TweenService:Create(openingTitle, TweenInfo.new(0.8), {
+        TextSize = 72
+    }):Play()
+    
+    -- Show subtitle
+    wait(0.3)
+    TweenService:Create(openingSubtitle, TweenInfo.new(0.8), {
+        TextTransparency = 0
+    }):Play()
+    
+    -- Loading bar animation
+    wait(0.3)
+    TweenService:Create(loadingBar, TweenInfo.new(1.5), {
+        Size = UDim2.new(0.5, 0, 1, 0)
+    }):Play()
+    wait(0.5)
+    TweenService:Create(loadingBar, TweenInfo.new(1), {
+        Size = UDim2.new(1, 0, 1, 0)
+    }):Play()
+    
+    -- Wait and transition
+    wait(1.5)
+    
+    -- Fade out opening
+    TweenService:Create(openingFrame, TweenInfo.new(0.8), {
+        BackgroundTransparency = 1
+    }):Play()
+    
+    TweenService:Create(openingTitle, TweenInfo.new(0.8), {
+        TextTransparency = 1
+    }):Play()
+    
+    TweenService:Create(openingSubtitle, TweenInfo.new(0.8), {
+        TextTransparency = 1
+    }):Play()
+    
+    TweenService:Create(loadingContainer, TweenInfo.new(0.8), {
+        BackgroundTransparency = 1
+    }):Play()
+    
+    TweenService:Create(loadingBar, TweenInfo.new(0.8), {
+        BackgroundTransparency = 1
+    }):Play()
+    
+    wait(0.8)
+    openingFrame.Visible = false
+    
+    -- Show main GUI with animation
+    MainFrame.Visible = true
+    
+    TweenService:Create(mainScale, TweenInfo.new(0.7, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+        Scale = 1
+    }):Play()
+    
+    TweenService:Create(MainFrame, TweenInfo.new(0.7), {
+        BackgroundTransparency = 0
+    }):Play()
+    
+    TweenService:Create(UIStroke, TweenInfo.new(0.7), {
+        Transparency = 0
+    }):Play()
+    
+    -- Button slide in animation
+    wait(0.3)
+    local buttons = MainContent:GetChildren()
+    for i, button in ipairs(buttons) do
+        if button:IsA("Frame") then
+            button.Position = UDim2.new(-1, 0, button.Position.Y.Scale, button.Position.Y.Offset)
+            TweenService:Create(button, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+                Position = UDim2.new(0, 0, button.Position.Y.Scale, button.Position.Y.Offset)
+            }):Play()
+            wait(0.05)
+        end
+    end
+end)
+
+-- ====== PART 5: TOGGLE ANIMATION ======
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+    if not gameProcessed and input.KeyCode == Enum.KeyCode.RightControl then
+        if MainFrame.Visible then
+            -- Hide animation
+            TweenService:Create(MainFrame, TweenInfo.new(0.3, Enum.EasingStyle.Quint), {
+                BackgroundTransparency = 1
+            }):Play()
+            
+            TweenService:Create(mainScale, TweenInfo.new(0.3), {
+                Scale = 0
+            }):Play()
+            
+            TweenService:Create(UIStroke, TweenInfo.new(0.3), {
+                Transparency = 1
+            }):Play()
+            
+            wait(0.3)
+            MainFrame.Visible = false
+            MainFrame.BackgroundTransparency = 0
+            mainScale.Scale = 1
+        else
+            -- Show animation
+            MainFrame.Visible = true
+            MainFrame.BackgroundTransparency = 1
+            mainScale.Scale = 0
+            
+            TweenService:Create(MainFrame, TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+                BackgroundTransparency = 0
+            }):Play()
+            
+            TweenService:Create(mainScale, TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+                Scale = 1
+            }):Play()
+            
+            TweenService:Create(UIStroke, TweenInfo.new(0.5), {
+                Transparency = 0
+            }):Play()
+        end
+    end
+end)
+
+-- ====== PART 6: INITIAL SETUP ======
+-- Initial tab
+switchTab("Main")
